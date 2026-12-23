@@ -1,15 +1,12 @@
 import 'package:first_mobile_app/app.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('Home screen renders smoke test', (WidgetTester tester) async {
-    SharedPreferences.setMockInitialValues({});
-    final prefs = await SharedPreferences.getInstance();
+  testWidgets('Recipe app renders home screen', (WidgetTester tester) async {
+    await tester.pumpWidget(const RecipeApp());
 
-    await tester.pumpWidget(MyApp(prefs: prefs));
-
-    expect(find.text('Home Screen'), findsOneWidget);
-    expect(find.textContaining('Welcome to the Home Screen!'), findsOneWidget);
+    expect(find.text('What are we\ncooking today?'), findsOneWidget);
+    expect(find.text('Search meals'), findsOneWidget);
+    expect(find.text('Categories'), findsOneWidget);
   });
 }
