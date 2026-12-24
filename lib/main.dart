@@ -1,5 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
+import 'package:flutter/material.dart';
 import 'app.dart';
+import 'services/favorites_service.dart';
 
-void main() => runApp(const RecipeApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await favorites.load();
+  runApp(const RecipeApp());
+}

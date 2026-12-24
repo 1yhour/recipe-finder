@@ -4,7 +4,7 @@ import '../models/category.dart';
 import '../services/meal_api_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/category_card.dart';
-
+import 'package:first_mobile_app/screens/meal_list_screen.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.onSearchTap});
   final VoidCallback onSearchTap;
@@ -89,8 +89,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 itemCount: items.length,
                 itemBuilder: (context, i) => CategoryCard(
                   category: items[i],
-                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('${items[i].name}: next page')),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => MealListScreen(
+                        category: items[i].name,
+                      ),
+                    ),
                   ),
                 ),
               );

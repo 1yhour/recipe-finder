@@ -8,7 +8,7 @@ class RecipeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      MaterialApp(theme: AppTheme.lightTheme, home: const MainShell());
+      MaterialApp(theme: AppTheme.lightTheme, home: const MainShell(), debugShowCheckedModeBanner: false);
 }
 
 class MainShell extends StatefulWidget {
