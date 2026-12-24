@@ -1,6 +1,8 @@
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../models/meal_summary.dart';
 
 class FavoritesService extends ChangeNotifier {
@@ -22,8 +24,9 @@ class FavoritesService extends ChangeNotifier {
   Future<void> toggle(MealSummary meal) async {
     if (_items.remove(meal.id) == null) _items[meal.id] = meal;
     notifyListeners(); // update hearts right away
-    await _prefs.setStringList(
-        _key, [for (final m in _items.values) jsonEncode(m.toJson())]);
+    await _prefs.setStringList(_key, [
+      for (final m in _items.values) jsonEncode(m.toJson()),
+    ]);
   }
 }
 

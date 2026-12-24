@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 class MealSummary {
   final String id;
   final String name;
@@ -16,10 +14,6 @@ class MealSummary {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'idMeal': id,
-      'strMeal': name,
-      'strMealThumb': imageUrl,
-    };
+    return {'idMeal': id, 'strMeal': name, 'strMealThumb': imageUrl};
   }
 }

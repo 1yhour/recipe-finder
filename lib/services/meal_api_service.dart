@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:first_mobile_app/models/category.dart';
 import 'package:http/http.dart' as http;
 import 'package:first_mobile_app/models/meal_summary.dart';
+
 class MealApiService {
   static const _baseUrl = 'https://www.themealdb.com/api/json/v1/1';
   static const _wanted = [
@@ -33,9 +34,6 @@ class MealApiService {
     if (res.statusCode != 200) throw Exception('Failed to load meals');
 
     final list = jsonDecode(res.body)['meals'] as List? ?? [];
-    return list
-        .take(10)
-        .map((e) => MealSummary.fromJson(e))
-        .toList();
+    return list.take(10).map((e) => MealSummary.fromJson(e)).toList();
   }
 }

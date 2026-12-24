@@ -1,10 +1,11 @@
+import 'package:first_mobile_app/screens/meal_list_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/category.dart';
 import '../services/meal_api_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/category_card.dart';
-import 'package:first_mobile_app/screens/meal_list_screen.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.onSearchTap});
   final VoidCallback onSearchTap;
@@ -92,9 +93,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => MealListScreen(
-                        category: items[i].name,
-                      ),
+                      builder: (context) =>
+                          MealListScreen(category: items[i].name),
                     ),
                   ),
                 ),

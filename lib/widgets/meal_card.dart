@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../models/meal_summary.dart';
 import '../services/favorites_service.dart';
 import '../theme/app_theme.dart';
@@ -24,7 +25,7 @@ class MealCard extends StatelessWidget {
                   Image.network(
                     meal.imageUrl,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(Icons.restaurant),
+                    errorBuilder: (_, _, _) => const Icon(Icons.restaurant),
                   ),
                   Positioned(top: 8, right: 8, child: _heart()),
                 ],
@@ -49,22 +50,23 @@ class MealCard extends StatelessWidget {
   }
 
   Widget _heart() => ListenableBuilder(
-        listenable: favorites,
-        builder: (context, _) {
-          final saved = favorites.isFavorite(meal.id);
-          return IconButton(
-            tooltip: saved ? 'Remove from favorites' : 'Save to favorites',
-            onPressed: () => favorites.toggle(meal),
-            icon: Icon(saved ? Icons.favorite : Icons.favorite_border,
-                size: 20),
-            style: IconButton.styleFrom(
-              backgroundColor:
-                  saved ? AppColors.onPrimaryContainerColor : AppColors.surfaceColor,
-              foregroundColor:
-                  saved ? AppColors.primaryColor : AppColors.onSurfaceColor,
-              side: const BorderSide(color: AppColors.outlineColor),
-            ),
-          );
-        },
+    listenable: favorites,
+    builder: (context, _) {
+      final saved = favorites.isFavorite(meal.id);
+      return IconButton(
+        tooltip: saved ? 'Remove from favorites' : 'Save to favorites',
+        onPressed: () => favorites.toggle(meal),
+        icon: Icon(saved ? Icons.favorite : Icons.favorite_border, size: 20),
+        style: IconButton.styleFrom(
+          backgroundColor: saved
+              ? AppColors.onPrimaryContainerColor
+              : AppColors.surfaceColor,
+          foregroundColor: saved
+              ? AppColors.primaryColor
+              : AppColors.onSurfaceColor,
+          side: const BorderSide(color: AppColors.outlineColor),
+        ),
       );
+    },
+  );
 }
