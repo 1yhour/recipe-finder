@@ -1,3 +1,4 @@
+import 'package:first_mobile_app/screens/meal_list_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/category.dart';
@@ -89,8 +90,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 itemCount: items.length,
                 itemBuilder: (context, i) => CategoryCard(
                   category: items[i],
-                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('${items[i].name}: next page')),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          MealListScreen(category: items[i].name),
+                    ),
                   ),
                 ),
               );
